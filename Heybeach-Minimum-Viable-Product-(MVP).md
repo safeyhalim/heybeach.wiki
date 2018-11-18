@@ -1,1 +1,11 @@
-Welcome to the heybeach wiki!
+## About Heybeach
+Heybeach is a service that allows users to upload and download beach photos. The service should be accessed via a RESTful API which is available to authenticated client applications
+
+## Architectural Decisions
+1. **Service**: Implemented in Java and Spring Boot. While Spring/Java might not be the best choice for a proof of concept prototype, they have their merits when it comes to building a scalable and easy to extend software. Extendibility and scalability should be a priority while building a minimum viable product so that if business decides not to pivot, the MVP can be further developed without the need of throwing any code or technology away. The Java/Spring stack surves that purpose. Spring security provides a stable and easy to use infrastructure to include OAuth and securing the API endpoints
+2. **Data Storage:** MySQL is used for the MVP as it's free and easy to use and a familiar technology. Could be replaced by a NoSQL technology like MongoDB in a future release 
+3. **Deployment:** Pivotal Web Services (PWC) was the PAAS service of choice to deploy the Heybeach minimum viable product, since it's free and easy to use with a Spring boot application. It can be automatically deployed on a publicly available and secured endpoint just by few clicks in the IDE. PWC also supports MySQL as a service and the deployment of the Spring Boot backend instantiates the schema. So no data or schema need to be imported or seperately deployed. While PWC servces the purpose of a proof of concept, we may opt for a solution that gives us more control over the deployment lifecycle. E.g. a dockerized container on Amazon AWS. But due to the time limilation, PWC was chosen
+
+## System Architecture
+Heybeach has a layered architecture where there is a separation of concerns between the Model - Controller - and the Service layers. One additional layer: the Config layer responsible for configuring the application security and the other three layers. The architecture diagram below gives an overview of Heybeach system architecture and the dependencies between the different subsystems depicted in the diagram as large packages
+<a href="https://ibb.co/bQO8qL"><img src="https://preview.ibb.co/daqoqL/heybeach-architecture.png" alt="heybeach-architecture" border="0" /></a>
