@@ -8,11 +8,11 @@ Heybeach is a service that allows users to upload and download beach photos. The
 
 ## System Architecture
 Heybeach has a layered architecture where there is a separation of concerns between the Model - Controller - and the Service layers. One additional layer: the Config layer responsible for configuring the application security and the other three layers. The architecture diagram below gives an overview of Heybeach system architecture and the dependencies between the different subsystems depicted in the diagram as large packages
-<a href="https://ibb.co/bQO8qL"><img src="https://preview.ibb.co/daqoqL/heybeach-architecture.png" alt="heybeach-architecture" border="0" /></a>
+<a href="https://ibb.co/bQO8qL"><img src="https://preview.ibb.co/daqoqL/heybeach-architecture.png" alt="heybeach-architecture" border="0" /></a><br>
 The addition of new features, services can be done without almost any breaking changes. The use of the repository pattern on top of an ORM layer makes it easy to change the underlying database technology either by using a relational database technology other than MySQL, or using a different ORM layer altogether with a NoSQL database  technology like MongoDB. Another example of the adaptation to change offered by the Spring Boot stack.
 
 ## Data Model
 For the MVP, Heybeach has a simple schema that includes currently 2 entities (tables): user, and photo with a One(user) --> to --> Many(photo) relationship modeling the fact that one user can have several photos and that user is the owner (the uploader) of the photo. The addition of features such as tagging multiple users in one photo or creating of that a user can create album of photos of the MVP.
 
 ## Security
-Heybeach API endpoints are secured via an OAuth token bearer corresponding to an authenticated user. This is implemented using (Spring Security)[https://spring.io/projects/spring-security] - OAuth2 - and JWT
+Heybeach API endpoints are secured via an OAuth token bearer corresponding to an authenticated user. This is implemented using [Spring Security](https://spring.io/projects/spring-security) - OAuth2 - and JWT
